@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Юридический партнер | Спокойное решение ваших задач</title>
+    
+    <!-- Подключаем Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Подключаем иконки Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Настройка кастомных стилей для Fluid Design и Neumorphism -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+
+        html {
+            /* Приближение на 110% */
+            zoom: 110%;
+        }
+
+        body {
+            /* Используем мягкий округлый шрифт */
+            font-family: 'Nunito', sans-serif;
+            background-color: #F8FAFC; /* slate-50 */
+            color: #334155; /* slate-700 */
+        }
+
+        /* Мягкие выпуклые карточки (Soft UI) */
+        .soft-card {
+            background: #F8FAFC;
+            border-radius: 40px;
+            box-shadow: 12px 12px 30px rgba(203, 213, 225, 0.4), 
+                       -12px -12px 30px rgba(255, 255, 255, 1);
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+        
+        .soft-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 16px 16px 40px rgba(203, 213, 225, 0.5), 
+                       -16px -16px 40px rgba(255, 255, 255, 1);
+        }
+
+        /* Вдавленные элементы (Inset Neumorphism) для полей ввода и номеров шагов */
+        .soft-inset {
+            background: #F8FAFC;
+            border-radius: 9999px;
+            box-shadow: inset 6px 6px 12px rgba(203, 213, 225, 0.6), 
+                        inset -6px -6px 12px rgba(255, 255, 255, 1);
+            border: none;
+            outline: none;
+        }
+
+        .soft-inset:focus {
+            box-shadow: inset 8px 8px 16px rgba(203, 213, 225, 0.7), 
+                        inset -8px -8px 16px rgba(255, 255, 255, 1),
+                        0 0 0 4px rgba(251, 146, 60, 0.2); /* Мягкое персиковое свечение */
+        }
+
+        /* Выпуклая кнопка (Pill shape) */
+        .soft-button {
+            background: #F8FAFC;
+            border-radius: 9999px;
+            box-shadow: 8px 8px 20px rgba(203, 213, 225, 0.5), 
+                       -8px -8px 20px rgba(255, 255, 255, 1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            font-weight: 700;
+        }
+
+        .soft-button:hover {
+            transform: scale(1.05);
+            box-shadow: 10px 10px 25px rgba(203, 213, 225, 0.6), 
+                       -10px -10px 25px rgba(255, 255, 255, 1);
+        }
+
+        .soft-button:active {
+            transform: scale(0.98);
+            box-shadow: inset 4px 4px 10px rgba(203, 213, 225, 0.6), 
+                        inset -4px -4px 10px rgba(255, 255, 255, 1);
+        }
+
+        /* Главная CTA кнопка (Цветная) */
+        .cta-button {
+            background: linear-gradient(135deg, #fca5a5, #f87171); /* Мягкий коралловый */
+            color: white;
+            border-radius: 9999px;
+            box-shadow: 0 10px 25px rgba(248, 113, 113, 0.4),
+                        inset 2px 2px 5px rgba(255, 255, 255, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 35px rgba(248, 113, 113, 0.5),
+                        inset 2px 2px 5px rgba(255, 255, 255, 0.5);
+        }
+
+        /* Органическая форма для фото (Squircle) */
+        .squircle {
+            border-radius: 40px;
+        }
+
+        /* Анимация органических форм (Blobs) */
+        .blob {
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            animation: morph 8s ease-in-out infinite alternate;
+        }
+        
+        .blob-2 {
+            border-radius: 60% 40% 30% 70% / 50% 60% 40% 50%;
+            animation: morph-reverse 10s ease-in-out infinite alternate;
+        }
+
+        @keyframes morph {
+            0% { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }
+            100% { border-radius: 70% 30% 50% 70% / 30% 70% 50% 40%; }
+        }
+
+        @keyframes morph-reverse {
+            0% { border-radius: 60% 40% 30% 70% / 50% 60% 40% 50%; }
+            100% { border-radius: 30% 70% 60% 40% / 60% 40% 70% 50%; }
+        }
+
+        /* Плавная изогнутая линия для таймлайна */
+        .wave-line {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 0%; /* Начальная высота для анимации */
+            background: rgba(203, 213, 225, 0.4);
+            border-radius: 9999px;
+            z-index: 0;
+            transition: height 2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .wave-line.is-visible {
+            height: 100%;
+        }
+
+        /* Анимация шагов процесса */
+        .step-item {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .step-item.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden">
+
+    <!-- Навигация (Floating Pill) -->
+    <nav class="fixed top-6 left-1/2 -translate-x-1/2 w-[95%] max-w-6xl z-50">
+        <div class="soft-card px-6 py-4 flex justify-between items-center bg-white/60 backdrop-blur-xl border-white/80">
+            <!-- Логотип -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center soft-inset text-slate-500">
+                    <i data-lucide="leaf" class="w-5 h-5"></i>
+                </div>
+                <span class="text-slate-700 text-xl font-bold tracking-tight">Sensei<span class="text-rose-400">Law</span></span>
+            </div>
+
+            <!-- Десктопное меню -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#solutions" class="text-slate-500 hover:text-slate-800 font-semibold transition-colors">Что мы решаем</a>
+                <a href="#process" class="text-slate-500 hover:text-slate-800 font-semibold transition-colors">Как мы работаем</a>
+                <a href="#team" class="text-slate-500 hover:text-slate-800 font-semibold transition-colors">Команда</a>
+                
+                <a href="#contact" class="soft-button px-6 py-2.5 text-slate-600 hover:text-slate-800 flex items-center gap-2">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    Написать нам
+                </a>
+            </div>
+
+            <!-- Мобильная кнопка -->
+            <button class="md:hidden w-10 h-10 soft-button flex items-center justify-center text-slate-600" id="mobile-menu-btn">
+                <i data-lucide="menu" id="menu-icon-open" class="w-5 h-5 block"></i>
+                <i data-lucide="x" id="menu-icon-close" class="w-5 h-5 hidden"></i>
+            </button>
+        </div>
+
+        <!-- Мобильное меню -->
+        <div id="mobile-menu" class="hidden absolute top-full mt-4 left-0 w-full soft-card p-6 flex flex-col gap-4">
+            <a href="#solutions" class="mobile-link text-lg text-slate-600 font-bold text-center py-2">Что мы решаем</a>
+            <a href="#process" class="mobile-link text-lg text-slate-600 font-bold text-center py-2">Как мы работаем</a>
+            <a href="#team" class="mobile-link text-lg text-slate-600 font-bold text-center py-2">Команда</a>
+            <a href="#contact" class="mobile-link cta-button text-center px-6 py-4 font-bold mt-2">
+                Обсудить мою ситуацию
+            </a>
+        </div>
+    </nav>
+
+    <!-- Блок 1: Главный экран -->
+    <section class="relative min-h-screen flex items-center pt-32 pb-20 overflow-hidden">
+        <!-- Анимированные фоновые пятна -->
+        <div class="absolute top-20 right-[-10%] w-[600px] h-[600px] bg-gradient-to-br from-blue-100 to-purple-100 opacity-60 blob -z-10 filter blur-2xl"></div>
+        <div class="absolute bottom-[-10%] left-[-10%] w-[500px] h-[500px] bg-gradient-to-tr from-orange-100 to-rose-100 opacity-60 blob-2 -z-10 filter blur-2xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                
+                <!-- Текст -->
+                <div class="max-w-2xl text-center lg:text-left z-10">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full soft-inset mb-8 text-slate-500 font-semibold text-sm">
+                        <i data-lucide="sun" class="w-4 h-4 text-rose-400"></i>
+                        <span>Спокойный юридический сервис</span>
+                    </div>
+                    
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-800 leading-[1.1] mb-6">
+                        Решаем юридические задачи, пока вы занимаетесь <span class="text-transparent bg-clip-text bg-gradient-to-r from-rose-400 to-orange-400">своим бизнесом и жизнью.</span>
+                    </h1>
+                    
+                    <p class="text-xl text-slate-500 mb-10 leading-relaxed font-medium">
+                        Никакого сложного языка и скрытых рисков. Берем на себя бюрократию, договоры и споры. Вы просто получаете готовый результат.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#contact" class="cta-button px-8 py-5 text-lg flex items-center justify-center gap-3">
+                            Обсудить мою ситуацию
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Изображение -->
+                <div class="relative z-10 mt-12 lg:mt-0 max-w-sm sm:max-w-md mx-auto lg:max-w-none w-full">
+                    <div class="soft-card p-4 rotate-3 hover:rotate-0 transition-transform duration-500">
+                        <div class="squircle overflow-hidden relative aspect-square bg-slate-200 transform-gpu z-0">
+                            <!-- Плейсхолдер для теплого фото команды -->
+                            <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Команда за работой" class="w-full h-full object-cover opacity-95">
+                            <div class="absolute inset-0 bg-rose-500/10"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Плавающая плашка -->
+                    <div class="absolute -bottom-6 -left-2 sm:-bottom-8 sm:-left-8 soft-card px-4 sm:px-6 py-3 sm:py-4 flex items-center gap-3 sm:gap-4 animate-bounce" style="animation-duration: 3s;">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-500 soft-inset shrink-0">
+                            <i data-lucide="check" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-slate-700 text-sm sm:text-base leading-tight">Всё под контролем</p>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Проблема передана юристами</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Блок 2: Решения -->
+    <section id="solutions" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-800 mb-6">С чем мы поможем разобраться уже сегодня</h2>
+                <p class="text-lg text-slate-500 font-medium">Без стресса. Выбирайте вашу ситуацию, остальное мы берем на себя.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Карточка 1 -->
+                <div class="soft-card p-10 flex flex-col items-center text-center group">
+                    <div class="w-20 h-20 rounded-full soft-inset flex items-center justify-center mb-8 text-blue-400 group-hover:scale-110 transition-transform">
+                        <i data-lucide="shield-check" class="w-10 h-10" stroke-width="1.5"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-700 mb-4">Защита бизнеса</h3>
+                    <p class="text-slate-500 font-medium mb-8 flex-grow">
+                        Налоги, проверки, договоры, которые действительно работают и защищают вас, а не лежат в столе.
+                    </p>
+                    <a href="#contact" class="soft-button px-6 py-3 text-sm text-slate-600 w-full text-center">Мне нужно это</a>
+                </div>
+
+                <!-- Карточка 2 -->
+                <div class="soft-card p-10 flex flex-col items-center text-center group">
+                    <div class="w-20 h-20 rounded-full soft-inset flex items-center justify-center mb-8 text-rose-400 group-hover:scale-110 transition-transform">
+                        <i data-lucide="users" class="w-10 h-10" stroke-width="1.5"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-700 mb-4">Сложные переговоры</h3>
+                    <p class="text-slate-500 font-medium mb-8 flex-grow">
+                        Поможем договориться с конфликтными партнерами или оппонентами до суда. Сохраним ваши нервы и деньги.
+                    </p>
+                    <a href="#contact" class="soft-button px-6 py-3 text-sm text-slate-600 w-full text-center">Мне нужно это</a>
+                </div>
+
+                <!-- Карточка 3 -->
+                <div class="soft-card p-10 flex flex-col items-center text-center group">
+                    <div class="w-20 h-20 rounded-full soft-inset flex items-center justify-center mb-8 text-emerald-400 group-hover:scale-110 transition-transform">
+                        <i data-lucide="home" class="w-10 h-10" stroke-width="1.5"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-700 mb-4">Личные активы</h3>
+                    <p class="text-slate-500 font-medium mb-8 flex-grow">
+                        Спокойный раздел имущества, наследование, безопасные сделки с дорогой недвижимостью.
+                    </p>
+                    <a href="#contact" class="soft-button px-6 py-3 text-sm text-slate-600 w-full text-center">Мне нужно это</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Блок 2.5: Live-статистика (Цифровая прозрачность) -->
+    <section id="statistics" class="py-12 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <!-- Эффект матового стекла -->
+            <div class="bg-white/40 backdrop-blur-2xl border border-white/60 shadow-[0_8px_30px_rgb(0,0,0,0.04)] p-10 md:p-14 rounded-[50px]">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-10 text-center">
+                    
+                    <!-- Стат 1 -->
+                    <div class="flex flex-col items-center">
+                        <div class="soft-inset w-full py-8 px-4 mb-4 rounded-[40px] flex flex-col items-center justify-center">
+                            <div class="flex items-baseline gap-1">
+                                <div class="text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-500" data-target="145300000">0</div>
+                            </div>
+                            <div class="text-emerald-500 font-bold text-lg mt-1">рублей</div>
+                        </div>
+                        <p class="text-slate-500 font-bold text-lg">Сэкономили клиентам</p>
+                        <p class="text-slate-400 text-sm mt-1">Отменили штрафы и взыскания</p>
+                    </div>
+
+                    <!-- Стат 2 -->
+                    <div class="flex flex-col items-center">
+                        <div class="soft-inset w-full py-8 px-4 mb-4 rounded-[40px] flex flex-col items-center justify-center">
+                            <div class="flex items-baseline gap-1">
+                                <div class="text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-500" data-target="412">0</div>
+                            </div>
+                            <div class="text-blue-500 font-bold text-lg mt-1">дел</div>
+                        </div>
+                        <p class="text-slate-500 font-bold text-lg">Успешно завершили</p>
+                        <p class="text-slate-400 text-sm mt-1">В суде и на переговорах</p>
+                    </div>
+
+                    <!-- Стат 3 -->
+                    <div class="flex flex-col items-center">
+                        <div class="soft-inset w-full py-8 px-4 mb-4 rounded-[40px] flex flex-col items-center justify-center">
+                            <div class="flex items-baseline gap-1">
+                                <div class="text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-rose-400 to-orange-400" data-target="4">0</div>
+                            </div>
+                            <div class="text-rose-500 font-bold text-lg mt-1">минуты</div>
+                        </div>
+                        <p class="text-slate-500 font-bold text-lg">Среднее время ответа</p>
+                        <p class="text-slate-400 text-sm mt-1">На связи, когда мы нужны</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Блок 3: Процесс работы -->
+    <section id="process" class="py-24 relative overflow-hidden">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-20">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-800 mb-6">Как мы работаем: прозрачно и без сюрпризов</h2>
+                <p class="text-lg text-slate-500 font-medium">Ваш путь от проблемы к спокойствию.</p>
+            </div>
+
+            <div class="relative space-y-12">
+                <!-- Центральная мягкая линия для десктопа -->
+                <div id="process-line" class="hidden md:block wave-line"></div>
+
+                <!-- Шаг 1 -->
+                <div class="relative flex flex-col md:flex-row items-center justify-between gap-8 group step-item">
+                    <div class="md:w-5/12 text-center md:text-right order-2 md:order-1">
+                        <h3 class="text-2xl font-bold text-slate-700 mb-2">Вы рассказываете, что случилось</h3>
+                        <p class="text-slate-500 font-medium">Мы внимательно выслушаем, поймем суть и не будем перебивать юридическими терминами.</p>
+                    </div>
+                    <div class="z-10 w-16 h-16 rounded-full soft-inset bg-[#F8FAFC] flex items-center justify-center text-2xl font-extrabold text-slate-400 order-1 md:order-2">
+                        1
+                    </div>
+                    <div class="md:w-5/12 order-3 hidden md:block"></div>
+                </div>
+
+                <!-- Шаг 2 -->
+                <div class="relative flex flex-col md:flex-row items-center justify-between gap-8 group step-item">
+                    <div class="md:w-5/12 hidden md:block order-1"></div>
+                    <div class="z-10 w-16 h-16 rounded-full soft-inset bg-[#F8FAFC] flex items-center justify-center text-2xl font-extrabold text-slate-400 order-2">
+                        2
+                    </div>
+                    <div class="md:w-5/12 text-center md:text-left order-3">
+                        <h3 class="text-2xl font-bold text-slate-700 mb-2">Предлагаем понятный план</h3>
+                        <p class="text-slate-500 font-medium">Показываем варианты решений человеческим языком и сразу фиксируем итоговую стоимость.</p>
+                    </div>
+                </div>
+
+                <!-- Шаг 3 -->
+                <div class="relative flex flex-col md:flex-row items-center justify-between gap-8 group step-item">
+                    <div class="md:w-5/12 text-center md:text-right order-2 md:order-1">
+                        <h3 class="text-2xl font-bold text-slate-700 mb-2">Мы делаем свою работу</h3>
+                        <p class="text-slate-500 font-medium">Вы выдыхаете и живете дальше. Всю бумажную рутину, суды и неприятные разговоры мы ведем сами.</p>
+                    </div>
+                    <div class="z-10 w-16 h-16 rounded-full soft-inset bg-[#F8FAFC] flex items-center justify-center text-2xl font-extrabold text-slate-400 order-1 md:order-2">
+                        3
+                    </div>
+                    <div class="md:w-5/12 order-3 hidden md:block"></div>
+                </div>
+
+                <!-- Шаг 4 -->
+                <div class="relative flex flex-col md:flex-row items-center justify-between gap-8 group step-item">
+                    <div class="md:w-5/12 hidden md:block order-1"></div>
+                    <div class="z-10 w-16 h-16 rounded-full soft-inset bg-[#F8FAFC] flex items-center justify-center text-2xl font-extrabold text-rose-400 order-2">
+                        <i data-lucide="heart" class="w-6 h-6 fill-rose-400"></i>
+                    </div>
+                    <div class="md:w-5/12 text-center md:text-left order-3">
+                        <h3 class="text-2xl font-bold text-slate-700 mb-2">Вы получаете результат</h3>
+                        <p class="text-slate-500 font-medium">Проблема решена. Мы передаем вам готовые документы и гарантии безопасности на будущее.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Блок 4: Команда -->
+    <section id="team" class="py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-800 mb-6">Люди, которые будут на вашей стороне</h2>
+                <p class="text-lg text-slate-500 font-medium">Мы не прячемся за костюмами. Знакомьтесь с вашими будущими партнерами.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-5xl mx-auto">
+                <!-- Человек 1 -->
+                <div class="flex flex-col sm:flex-row items-center sm:items-start gap-8">
+                    <div class="w-40 h-40 shrink-0 soft-card p-2 rounded-full">
+                        <div class="w-full h-full rounded-full overflow-hidden bg-orange-100 flex items-center justify-center text-4xl font-bold text-orange-300">
+                            <!-- Плейсхолдер -->
+                            АС
+                        </div>
+                    </div>
+                    <div class="text-center sm:text-left pt-4">
+                        <h3 class="text-2xl font-bold text-slate-700 mb-1">Анна Смирнова</h3>
+                        <div class="text-rose-400 font-bold text-sm uppercase tracking-wide mb-4">Налоговый эксперт</div>
+                        <p class="text-slate-500 font-medium leading-relaxed">
+                            Знает о налогах всё. Любит находить элегантные и спокойные решения там, где другие видят тупик и конфликт.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Человек 2 -->
+                <div class="flex flex-col sm:flex-row items-center sm:items-start gap-8">
+                    <div class="w-40 h-40 shrink-0 soft-card p-2 rounded-full">
+                        <div class="w-full h-full rounded-full overflow-hidden bg-blue-100 flex items-center justify-center text-4xl font-bold text-blue-300">
+                            <!-- Плейсхолдер -->
+                            МВ
+                        </div>
+                    </div>
+                    <div class="text-center sm:text-left pt-4">
+                        <h3 class="text-2xl font-bold text-slate-700 mb-1">Максим Волков</h3>
+                        <div class="text-rose-400 font-bold text-sm uppercase tracking-wide mb-4">Партнер по переговорам</div>
+                        <p class="text-slate-500 font-medium leading-relaxed">
+                            Умеет договариваться с самыми сложными людьми. Считает, что лучший суд — это тот, которого удалось избежать.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Блок 5: Истории клиентов -->
+    <section class="py-24 relative overflow-hidden">
+        <!-- Блоб на фоне -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-slate-200/50 rounded-full filter blur-3xl -z-10"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-800 mb-6">Истории, в которых мы вернули спокойствие</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- История 1 -->
+                <div class="soft-card p-10">
+                    <div class="flex items-center gap-2 text-rose-400 mb-6">
+                        <i data-lucide="star" class="w-5 h-5 fill-rose-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-rose-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-rose-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-rose-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-rose-400"></i>
+                    </div>
+                    <div class="space-y-6">
+                        <div>
+                            <span class="text-sm font-bold text-slate-400 uppercase tracking-wider block mb-1">Ситуация</span>
+                            <p class="text-slate-600 font-medium">ФНС заблокировала счета, работа производственной компании полностью встала. Руководитель был в панике.</p>
+                        </div>
+                        <div>
+                            <span class="text-sm font-bold text-slate-400 uppercase tracking-wider block mb-1">Что мы сделали</span>
+                            <p class="text-slate-600 font-medium">Сняли стресс с директора. Быстро и тихо разобрались в документах, подготовили обоснование.</p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-200/50">
+                            <span class="text-sm font-bold text-emerald-500 uppercase tracking-wider block mb-1">Результат</span>
+                            <p class="text-slate-700 font-bold text-lg">Сняли претензии за 3 дня. Компания продолжила работу без штрафов.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- История 2 -->
+                <div class="soft-card p-10">
+                    <div class="flex items-center gap-2 text-rose-400 mb-6">
+                        <i data-lucide="star" class="w-5 h-5 fill-rose-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-rose-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-rose-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-rose-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-rose-400"></i>
+                    </div>
+                    <div class="space-y-6">
+                        <div>
+                            <span class="text-sm font-bold text-slate-400 uppercase tracking-wider block mb-1">Ситуация</span>
+                            <p class="text-slate-600 font-medium">Жесткий конфликт между двумя учредителями IT-компании. Риск полной потери бизнеса.</p>
+                        </div>
+                        <div>
+                            <span class="text-sm font-bold text-slate-400 uppercase tracking-wider block mb-1">Что мы сделали</span>
+                            <p class="text-slate-600 font-medium">Перевели эмоции в цифры. Выступили модераторами, составили схему безопасного расхождения.</p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-200/50">
+                            <span class="text-sm font-bold text-emerald-500 uppercase tracking-wider block mb-1">Результат</span>
+                            <p class="text-slate-700 font-bold text-lg">Подписали мировое соглашение. Обошлось без судов и огласки.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Блок 6: Lead Capture (Финальный призыв) -->
+    <section id="contact" class="py-24 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-5xl mx-auto soft-card !rounded-[60px] p-8 md:p-16 relative overflow-hidden">
+            <!-- Декоративные элементы внутри карточки -->
+            <div class="absolute -top-24 -right-24 w-64 h-64 bg-rose-100 rounded-full filter blur-2xl opacity-60"></div>
+            <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-blue-100 rounded-full filter blur-2xl opacity-60"></div>
+
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-3xl md:text-5xl font-extrabold text-slate-800 mb-6 leading-tight">
+                        Давайте просто поговорим. <br><span class="text-rose-400">Это бесплатно.</span>
+                    </h2>
+                    <p class="text-lg text-slate-500 font-medium mb-8">
+                        Оставьте контакт, и мы свяжемся с вами в удобное время. Внимательно выслушаем, поймем, сможем ли помочь, и наметим первые шаги. Без давления.
+                    </p>
+                    
+                    <div class="flex items-center gap-4 p-5 bg-white/50 rounded-[30px] border border-white/60">
+                        <div class="w-12 h-12 rounded-full soft-inset flex items-center justify-center shrink-0">
+                            <i data-lucide="coffee" class="w-5 h-5 text-slate-500"></i>
+                        </div>
+                        <p class="text-sm text-slate-600 font-medium">
+                            Конфиденциальная беседа за чашкой кофе (или онлайн), где вы сможете выговориться.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Форма -->
+                <div>
+                    <!-- Форма -->
+                    <div id="form-container">
+                        <form id="contact-form" class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-bold text-slate-500 mb-3 px-4">Как к вам обращаться?</label>
+                                <input 
+                                    type="text" 
+                                    required
+                                    class="w-full soft-inset px-6 py-4 text-slate-700 font-medium placeholder-slate-400 transition-all"
+                                    placeholder="Ваше имя"
+                                >
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-slate-500 mb-3 px-4">Куда вам написать или позвонить?</label>
+                                <input 
+                                    type="text" 
+                                    required
+                                    class="w-full soft-inset px-6 py-4 text-slate-700 font-medium placeholder-slate-400 transition-all"
+                                    placeholder="Телефон или ник в Telegram"
+                                >
+                            </div>
+                            
+                            <button 
+                                type="submit" 
+                                class="w-full cta-button px-6 py-5 mt-4 text-lg font-bold flex items-center justify-center gap-2"
+                            >
+                                <i data-lucide="send" class="w-5 h-5"></i>
+                                Отправить
+                            </button>
+                            
+                            <p class="text-center text-xs font-semibold text-slate-400 mt-4 px-4">
+                                Нажимая кнопку, вы доверяете нам свои данные. Мы храним их бережно.
+                            </p>
+                        </form>
+                    </div>
+
+                    <!-- Сообщение об успехе -->
+                    <div id="success-message" class="hidden flex-col items-center justify-center text-center py-12 soft-inset">
+                        <div class="w-20 h-20 bg-rose-100 rounded-full flex items-center justify-center mb-6">
+                            <i data-lucide="heart" class="w-10 h-10 text-rose-400 fill-rose-400"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-800 mb-3">Спасибо за доверие</h3>
+                        <p class="text-slate-500 font-medium px-6">Мы уже получили ваше сообщение. Наш партнер напишет или позвонит вам в ближайшее время, чтобы договориться о беседе.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="pb-12 pt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center gap-6">
+            <div class="flex items-center gap-2 opacity-50">
+                <i data-lucide="leaf" class="w-5 h-5 text-slate-500"></i>
+                <span class="text-slate-500 font-bold tracking-tight">SenseiLaw</span>
+            </div>
+            
+            <div class="flex flex-col items-center gap-2 text-center">
+                <p class="text-slate-400 text-sm font-medium">
+                    © <span id="current-year"></span> Дружелюбная юридическая практика. <br class="sm:hidden">Все права защищены.
+                </p>
+                <!-- Добавлена информация о создателе -->
+                <p class="text-slate-400 text-[10px] font-bold uppercase tracking-widest opacity-40 mt-1">
+                    создано Idea Lab by Coppa
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Скрипты -->
+    <script>
+        // Инициализация иконок Lucide
+        lucide.createIcons();
+
+        // Текущий год в футер
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Мобильное меню
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIconOpen = document.getElementById('menu-icon-open');
+        const menuIconClose = document.getElementById('menu-icon-close');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('hidden');
+            menuIconOpen.classList.toggle('hidden');
+            menuIconOpen.classList.toggle('block');
+            menuIconClose.classList.toggle('hidden');
+            menuIconClose.classList.toggle('block');
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMenu);
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (!mobileMenu.classList.contains('hidden')) {
+                    toggleMenu();
+                }
+            });
+        });
+
+        // Анимация счетчиков (Live-статистика)
+        const formatNumber = (num) => {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+        };
+
+        const animateCounters = () => {
+            const counters = document.querySelectorAll('[data-target]');
+            const speed = 100; // Чем меньше число, тем медленнее (делитель)
+
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-target');
+                    // Убираем пробелы для корректного расчета
+                    const count = +counter.innerText.replace(/\s/g, '');
+                    
+                    // Шаг приращения
+                    const inc = target / speed;
+
+                    if (count < target) {
+                        counter.innerText = formatNumber(Math.ceil(count + inc));
+                        // Скорость обновления кадров
+                        setTimeout(updateCount, 20);
+                    } else {
+                        counter.innerText = formatNumber(target);
+                    }
+                };
+                updateCount();
+            });
+        };
+
+        // Запуск анимации при попадании блока в видимую часть экрана
+        const statsSection = document.getElementById('statistics');
+        if (statsSection) {
+            const observer = new IntersectionObserver((entries) => {
+                if (entries[0].isIntersecting) {
+                    animateCounters();
+                    observer.disconnect(); // Анимируем только один раз
+                }
+            }, { threshold: 0.3 }); // Срабатывает, когда видно 30% блока
+            observer.observe(statsSection);
+        }
+
+        // Анимация появления шагов и линии в блоке "Как мы работаем"
+        const processSection = document.getElementById('process');
+        const processLine = document.getElementById('process-line');
+        const stepItems = document.querySelectorAll('.step-item');
+
+        if (processSection) {
+            // Обозреватель для центральной линии (начинает расти, когда секция появляется)
+            const lineObserver = new IntersectionObserver((entries) => {
+                if (entries[0].isIntersecting) {
+                    processLine.classList.add('is-visible');
+                    lineObserver.disconnect();
+                }
+            }, { threshold: 0.1 });
+            lineObserver.observe(processSection);
+
+            // Обозреватель для шагов (всплывают по мере скролла)
+            const stepObserver = new IntersectionObserver((entries, observer) => {
+                let delay = 0;
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.classList.add('is-visible');
+                        }, delay);
+                        delay += 200; // Добавляем задержку, если на экране появилось сразу несколько шагов
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.2 });
+
+            stepItems.forEach(step => stepObserver.observe(step));
+        }
+
+        // Отправка формы (с мягким переходом)
+        const form = document.getElementById('contact-form');
+        const formContainer = document.getElementById('form-container');
+        const successMessage = document.getElementById('success-message');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Плавное исчезновение формы
+            formContainer.style.opacity = '0';
+            formContainer.style.transition = 'opacity 0.3s ease';
+            
+            setTimeout(() => {
+                formContainer.classList.add('hidden');
+                successMessage.classList.remove('hidden');
+                successMessage.classList.add('flex');
+                
+                // Плавное появление сообщения
+                successMessage.style.opacity = '0';
+                successMessage.style.transform = 'translateY(10px)';
+                successMessage.style.transition = 'all 0.5s ease';
+                
+                setTimeout(() => {
+                    successMessage.style.opacity = '1';
+                    successMessage.style.transform = 'translateY(0)';
+                }, 50);
+            }, 300);
+
+            // Возврат формы через 7 секунд
+            setTimeout(() => {
+                successMessage.style.opacity = '0';
+                setTimeout(() => {
+                    successMessage.classList.add('hidden');
+                    successMessage.classList.remove('flex');
+                    formContainer.classList.remove('hidden');
+                    formContainer.style.opacity = '1';
+                    form.reset();
+                }, 300);
+            }, 7000);
+        });
+    </script>
+</body>
+</html>
